@@ -1,0 +1,79 @@
+mkdir test
+cd test
+touch file1.txt
+echo "Hello UNIX" > file1.txt
+cat file1.txt
+cp file1.txt file2.txt
+mv file2.txt newfile.txt
+ls
+wc file1.txt
+grep "Hello" file1.txt
+
+
+
+
+mkdir oslab
+cd oslab
+touch a.txt b.txt
+echo "Hello OS" > a.txt
+echo "Unix Commands" >> a.txt
+cat a.txt
+cp a.txt b.txt
+diff a.txt b.txt
+ls -l
+grep "OS" a.txt
+wc a.txt
+find . -name "a.txt"
+chmod 777 a.txt
+history
+
+
+
+
+Important UNIX Commands (with meaning + use)
+📁 1. File & Directory Commands
+🔹 ls → list files
+ls
+
+👉 Shows files in current directory
+
+🔹 pwd → present working directory
+pwd
+
+👉 Shows current path
+
+🔹 cd → change directory
+cd folder_name
+🔹 mkdir → create directory
+mkdir myfolder
+🔹 rmdir → remove directory
+rmdir myfolder
+🔹 touch → create file
+touch file.txt
+🔹 rm → delete file
+rm file.txt
+📄 2. File Content Commands
+🔹 cat → display file content
+cat file.txt
+🔹 cp → copy file
+cp file1.txt file2.txt
+🔹 mv → move/rename file
+mv file1.txt newname.txt
+🔹 head → first lines
+head file.txt
+🔹 tail → last lines
+tail file.txt
+⚙️ 3. Process Commands
+🔹 ps → show running processes
+ps
+🔹 top → live process view
+top
+🔹 kill → terminate process
+kill process_id
+📝 4. Text Processing Commands
+🔹 grep → search text
+grep "word" file.txt
+🔹 wc → count words/lines
+wc file.txt
+🔹 sort → sort data
+sort file.txt

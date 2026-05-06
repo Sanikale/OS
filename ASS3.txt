@@ -1,0 +1,159 @@
+OS 3
+
+//CALULATOR
+#!/bin/bash
+echo "Enter first number:"
+read num1
+echo "Enter second number:"
+read num2
+echo "Choose operation: +  -  *  /"
+read op
+case $op in
+    +) result=$((num1 + num2))
+       echo "Result: $result" ;;
+    -) result=$((num1 - num2))
+       echo "Result: $result" ;;
+    \*) result=$((num1 * num2))
+        echo "Result: $result" ;;
+    /) result=$((num1 / num2))
+       echo "Result: $result" ;;
+    *) echo "Invalid operation" ;;
+esac
+
+or
+
+#!/bin/bash
+echo "Enter first number:"
+read a
+echo "Enter operator (+ - * /):"
+read op
+echo "Enter second number:"
+read b
+case $op in
+  +) result=$(echo "$a + $b" | bc) ;;
+  -) result=$(echo "$a - $b" | bc) ;;
+  \*) result=$(echo "$a * $b" | bc) ;;
+  /) result=$(echo "scale=2; $a / $b" | bc) ;;
+  *) echo "Invalid operator"; exit 1 ;;
+esac
+echo "Result: $result" 
+
+//  chmod +x calculator.sh 
+   ./calculator.sh
+
+
+
+//Disk usage
+
+//#!/bin/bash
+# ===== Configuration =====
+THRESHOLD=80                     # Alert threshold in %
+PARTITION="/home"
+HOSTNAME=$(hostname)
+DATE=$(date)
+# ===== Get disk usage =====
+                   # Disk partition to monitor
+USAGE=$(df -h "$PARTITION" | awk 'NR==2 {gsub("%",""); print $5}')
+# ===== Check threshold =====
+if [ "$USAGE" -ge "$THRESHOLD" ]; then
+    MESSAGE="WARNING: Disk usage on $HOSTNAME ($PARTITION) is at ${USAGE}% as 
+of $DATE"
+    # Send email alert
+    echo "$MESSAGE"
+    # Optional: log locally
+    echo "$DATE - $MESSAGE" >> "$HOME/disk_monitor.log"
+fi 
+
+
+updated code:
+
+#!/bin/bash
+
+# ===== Configuration =====
+THRESHOLD=10                   # Alert threshold in %
+PARTITION="/home"
+HOSTNAME=$(hostname)
+DATE=$(date)
+
+# ===== Get disk usage =====
+# This pulls the percentage used and removes the % sign for comparison
+USAGE=$(df -h "$PARTITION" | awk 'NR==2 {gsub("%",""); print $5}')
+
+# ===== Check threshold =====
+if [ "$USAGE" -ge "$THRESHOLD" ]; then
+    MESSAGE="WARNING: Disk usage on $HOSTNAME ($PARTITION) is at ${USAGE}% as of $DATE"
+    
+    # Output to terminal
+    echo "$MESSAGE"
+    
+    # Log locally
+    echo "$DATE - $MESSAGE" >> "$HOME/disk_monitor.log"
+else
+    # This part runs if the usage is BELOW the threshold
+    echo "Storage is not full: Currently at ${USAGE}% on $PARTITION (Threshold: ${THRESHOLD}%)"
+fi
+
+
+// operations: create, delete, copy, list.
+
+#!/bin/bash
+
+# A simple file operations menu script
+while true; do
+    echo "============================"
+    echo " File Operations Menu"
+    echo "============================"
+    echo "1. Create a file"
+    echo "2. Delete a file"
+    echo "3. Copy a file"
+    echo "4. List files"
+    echo "5. Exit"
+    echo -n "Choose an option [1-5]: "
+    read choice
+
+    case $choice in
+        1)
+            echo -n "Enter filename to create: "
+            read filename
+            if [ -e "$filename" ]; then
+                echo "Result: File '$filename' already exists."
+            else
+                touch "$filename" && echo "Result: File '$filename' created successfully."
+            fi
+            ;;
+        2)
+            echo -n "Enter filename to delete: "
+            read filename
+            if [ -e "$filename" ]; then
+                # Fixed the line break error here
+                rm "$filename" && echo "Result: File '$filename' deleted successfully."
+            else
+                echo "Result: Error - File '$filename' does not exist."
+            fi
+            ;;
+        3)
+            echo -n "Enter source filename: "
+            read srcs
+            echo -n "Enter destination filename: "
+            read dest
+            if [ -e "$src" ]; then
+                cp "$src" "$dest" && echo "Result: File copied from '$src' to '$dest'."
+            else
+                echo "Result: Error - Source file '$src' does not exist."
+            fi
+            ;;
+        4)
+            echo "Current Directory Listing:"
+            ls -p | grep -v /  # Lists files only, excluding directories
+            ;;
+        5)
+            echo "Exiting... Goodbye!"
+            break
+            ;;
+        *)
+            echo "Invalid option. Please choose a number between 1 and 5."
+            ;;
+    esac
+
+    echo "" # Adds a blank line for better readability in the next loop
+done
